@@ -1,32 +1,44 @@
 
 iptables -A INPUT -p tcp --dport 25 -j ACCEPT
+
 iptables -A INPUT -p tcp --dport 587 -j ACCEPT
+
 iptables -A INPUT -p tcp --dport 465 -j ACCEPT
 
 
 iptables -A INPUT -p tcp --dport 110 -j ACCEPT
+
 iptables -A INPUT -p tcp --dport 995 -j ACCEPT
+
 iptables -A INPUT -p tcp --dport 143 -j ACCEPT
+
 iptables -A INPUT -p tcp --dport 993 -j ACCEPT
 
-SYN_RECV
+
 
 =======================================================
 # Interface 0 incoming syn-flood protection
 iptables -N syn_flood
+
 iptables -D INPUT -p tcp --syn -j syn_flood
+
 iptables -A syn_flood -m limit --limit 1/s --limit-burst 3 -j RETURN
+
 iptables -A syn_flood -j DROP
 
 #Limiting the incoming icmp ping request:
 iptables -A INPUT -p icmp -m limit --limit  1/s --limit-burst 1 -j ACCEPT
+
 iptables -A INPUT -p icmp -m limit --limit 1/s --limit-burst 1 -j LOG --log-prefix PING-DROP:
+
 iptables -A INPUT -p icmp -j DROP
 
 
 
 iptables -A INPUT -p tcp --tcp-flags ALL NONE -j DROP
+
 iptables -A INPUT -p tcp ! --syn -m state --state NEW -j DROP
+
 iptables -A INPUT -p tcp --tcp-flags ALL ALL -j DROP
 
 ====================================================================
@@ -41,12 +53,15 @@ iptables -A INPUT -s 192.163.226.125 -j DROP
 
 
 iptables -A INPUT -p tcp --tcp-flags ALL NONE -j DROP
+
 iptables -A INPUT -p tcp ! --syn -m state --state NEW -j DROP
+
 iptables -A INPUT -p tcp --tcp-flags ALL ALL -j DROP
 
 
 
 iptables -A INPUT -p tcp --tcp-flags ALL FIN,PSH,URG -j DROP
+
  iptables -A INPUT -p tcp -m state --state NEW -m limit --limit 2/second --limit-burst 2 -j ACCEPT
 
 
@@ -59,6 +74,7 @@ iptables -A INPUT -i lo -j ACCEPT
 
 
 service iptables save
+
 service iptables restart
 
 
@@ -70,25 +86,34 @@ netstat -n -p | grep SYN_REC | sort -u
 SYN_RECV
 
 netstat -ntu | awk '{print $5}' | cut -d: -f1 | sort | uniq -c | sort -n
+
 netstat -tn
+
 service iptables save
 
 =======================================================
 # Interface 0 incoming syn-flood protection
 iptables -N syn_flood
+
 iptables -D INPUT -p tcp --syn -j syn_flood
+
 iptables -A syn_flood -m limit --limit 1/s --limit-burst 3 -j RETURN
+
 iptables -A syn_flood -j DROP
 
 #Limiting the incoming icmp ping request:
 iptables -A INPUT -p icmp -m limit --limit  1/s --limit-burst 1 -j ACCEPT
+
 iptables -A INPUT -p icmp -m limit --limit 1/s --limit-burst 1 -j LOG --log-prefix PING-DROP:
+
 iptables -A INPUT -p icmp -j DROP
 
 
 
 iptables -A INPUT -p tcp --tcp-flags ALL NONE -j DROP
+
 iptables -A INPUT -p tcp ! --syn -m state --state NEW -j DROP
+
 iptables -A INPUT -p tcp --tcp-flags ALL ALL -j DROP
 
 ====================================================================
@@ -103,12 +128,15 @@ iptables -A INPUT -s 192.163.226.125 -j DROP
 
 
 iptables -A INPUT -p tcp --tcp-flags ALL NONE -j DROP
+
 iptables -A INPUT -p tcp ! --syn -m state --state NEW -j DROP
+
 iptables -A INPUT -p tcp --tcp-flags ALL ALL -j DROP
 
 
 
 iptables -A INPUT -p tcp --tcp-flags ALL FIN,PSH,URG -j DROP
+
  iptables -A INPUT -p tcp -m state --state NEW -m limit --limit 2/second --limit-burst 2 -j ACCEPT
 
 
